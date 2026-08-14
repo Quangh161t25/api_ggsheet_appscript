@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#1769d2" />
+  <title>Quản lý lớp — Thầy Hoàng Nam</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=5" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#" aria-label="Quản lý lớp">
+        <span class="brand-mark">QL</span>
+        <span><b>Quản lý lớp</b><small>Gọn gàng trong từng tiết</small></span>
+      </a>
+
+      <nav class="main-nav" aria-label="Điều hướng chính">
+        <button class="nav-item active" data-page="dashboard"><span>🏠</span> Tổng quan</button>
+        <button class="nav-item" data-page="students"><span>🧑‍🎓</span> Học sinh</button>
+        <button class="nav-item" data-page="gradebook"><span>📝</span> Trong tiết</button>
+        <button class="nav-item" data-page="reports"><span>📊</span> Thống kê</button>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <div class="sync-card">
+          <span class="sync-orb" id="syncOrb"></span>
+          <div><b id="syncTitle">Dữ liệu mẫu</b><small id="syncText">Chưa kết nối Google Sheet</small></div>
+        </div>
+        <button class="nav-item" id="openSettings"><span>⚙️</span> Cài đặt</button>
+        <div class="teacher-card">
+          <div class="avatar">GV</div>
+          <div><b id="teacherNameSide">Thầy Hoàng Nam</b><small id="classNameSide">Lớp 10A4</small></div>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <button class="icon-btn mobile-only" id="menuBtn" aria-label="Mở menu">☰</button>
+        <div class="top-title"><b id="pageTitle">Tổng quan</b><small id="todayText"></small></div>
+        <div class="top-actions">
+          <button class="icon-btn" id="refreshBtn" title="Tải dữ liệu mới">↻</button>
+          <button class="outline-btn class-switch" id="classSwitchBtn">🏫 <span id="currentClassLabel">10A4</span>⌄</button>
+          <button class="primary-btn" id="quickAddBtn"><span>＋</span> Thêm học sinh</button>
+        </div>
+      </header>
+
+      <section class="page active" id="dashboardPage">
+        <div class="hero-card">
+          <div>
+            <span class="eyebrow">🌤️ CHÀO NGÀY MỚI</span>
+            <h1>Chào thầy <span id="teacherNameHero">Hoàng Nam</span>!</h1>
+            <p>Một ngày dạy học thật vui nhé. Mọi con số quan trọng của lớp đều ở đây.</p>
+            <button class="white-btn" data-go="gradebook">Mở danh sách lớp <span>→</span></button>
+          </div>
+          <div class="hero-art" aria-hidden="true">
+            <span class="spark s1">✦</span><span class="spark s2">♥</span>
+            <div class="book b1"></div><div class="book b2"></div><div class="book b3"></div>
+            <div class="cap">🎓</div>
+          </div>
+        </div>
+
+        <div class="stats-grid">
+          <article class="stat-card blue"><div class="stat-icon">👥</div><div><small>Sĩ số lớp</small><b><span id="studentCount">0</span> <em>học sinh</em></b><p id="genderSummary">Đang cập nhật...</p></div></article>
+          <article class="stat-card green"><div class="stat-icon">⭐</div><div><small>Điểm trung bình</small><b><span id="classAverage">—</span> <em>/ 10</em></b><p id="averageHint">Chưa có dữ liệu điểm</p></div></article>
+          <article class="stat-card orange"><div class="stat-icon">🏆</div><div><small>Điểm tốt</small><b><span id="goodRate">—</span> <em>%</em></b><p>Tỷ lệ điểm từ 8 trở lên</p></div></article>
+          <article class="stat-card purple"><div class="stat-icon">📚</div><div><small>Cột điểm TX</small><b><span id="subjectCount">0</span> <em>cột</em></b><p>TX1, TX2, TX3 và TX4</p></div></article>
+        </div>
+
+        <div class="dashboard-grid">
+          <article class="panel">
+            <div class="panel-head"><div><h2>Tình hình học tập</h2><p>Phân bố theo điểm trung bình</p></div><span class="soft-badge">Cả lớp</span></div>
+            <div class="distribution" id="distributionChart"></div>
+          </article>
+          <article class="panel">
+            <div class="panel-head"><div><h2>Cần chú ý</h2><p>Học sinh cần được động viên</p></div><button class="text-btn" data-go="gradebook">Xem sổ điểm</button></div>
+            <div class="attention-list" id="attentionList"></div>
+          </article>
+        </div>
+      </section>
+
+      <section class="page" id="studentsPage">
+        <div class="page-heading"><div><span class="eyebrow pink">DANH SÁCH LỚP</span><h1>Học sinh của lớp</h1><p>Thông tin cơ bản và kết quả học tập từng em.</p></div><button class="primary-btn" id="addStudentBtn">＋ Thêm học sinh</button></div>
+        <div class="toolbar panel compact">
+          <label class="search-box">⌕ <input id="studentSearch" placeholder="Tìm theo tên học sinh..." /></label>
+          <span class="result-count" id="studentResultCount"></span>
+        </div>
+        <div class="student-grid" id="studentGrid"></div>
+      </section>
+
+      <section class="page" id="gradebookPage">
+        <div class="page-heading"><div><span class="eyebrow green">THEO DÕI TRONG TIẾT</span><h1>Quản lý học sinh trong tiết</h1><p>Bảng chỉ hiển thị lượt gọi tên, điểm cộng, vi phạm và TX1–TX4.</p></div><span class="locked-badge">🔒 Chỉ xem</span></div>
+        <div class="grade-controls panel compact single-search">
+          <div><b>📒 Bảng theo dõi thường xuyên</b><small>Mỗi hàng tương ứng một học sinh trong Google Sheet</small></div>
+          <label class="search-box grade-search">⌕ <input id="gradeSearch" placeholder="Tìm học sinh..." /></label>
+        </div>
+        <div class="table-wrap panel">
+          <table class="grade-table">
+            <thead><tr><th>STT</th><th>Họ tên</th><th>Lớp</th><th>Số lần gọi tên</th><th>Điểm cộng</th><th>Số lần vi phạm</th><th>TX1</th><th>TX2</th><th>TX3</th><th>TX4</th></tr></thead>
+            <tbody id="gradeTableBody"></tbody>
+          </table>
+          <div class="save-bar"><span>🔒 Dữ liệu được khóa trên giao diện này để tránh thay đổi nhầm trong tiết học.</span></div>
+        </div>
+      </section>
+
+      <section class="page" id="reportsPage">
+        <div class="page-heading"><div><span class="eyebrow purple">BỨC TRANH CẢ LỚP</span><h1>Thống kê điểm</h1><p>Nhìn nhanh kết quả để kịp thời khích lệ từng học sinh.</p></div><button class="outline-btn" id="exportCsvBtn">⇩ Tải báo cáo CSV</button></div>
+        <div class="stats-grid report-stats">
+          <article class="mini-stat"><span>🌟</span><div><small>Cao nhất</small><b id="highestAverage">—</b></div></article>
+          <article class="mini-stat"><span>🌱</span><div><small>Thấp nhất</small><b id="lowestAverage">—</b></div></article>
+          <article class="mini-stat"><span>🎯</span><div><small>Đạt yêu cầu</small><b id="passRate">—</b></div></article>
+        </div>
+        <div class="panel report-panel">
+          <div class="panel-head"><div><h2>Bảng tổng hợp</h2><p>Điểm trung bình theo tất cả dữ liệu đã nhập</p></div><label class="search-box report-search">⌕ <input id="reportSearch" placeholder="Tìm học sinh..." /></label></div>
+          <div class="report-table-wrap"><table class="grade-table"><thead><tr><th>Học sinh</th><th>Số đầu điểm</th><th>Điểm trung bình</th><th>Xếp loại tham khảo</th><th>Tiến độ</th></tr></thead><tbody id="reportTableBody"></tbody></table></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="modal-backdrop" id="studentModal" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="studentModalTitle">
+      <div class="modal-head"><div><span class="eyebrow pink">HỒ SƠ LỚP</span><h2 id="studentModalTitle">Thêm học sinh</h2></div><button class="close-btn" data-close="studentModal">×</button></div>
+      <form id="studentForm">
+        <input type="hidden" id="studentId" />
+        <div class="form-grid">
+          <label class="full">Họ và tên *<input id="studentName" required placeholder="Ví dụ: Học sinh 10A4-09" /></label>
+          <label class="full">Lớp *<input id="studentClass" required placeholder="Ví dụ: 10A4" /></label>
+        </div>
+        <div class="modal-actions"><button type="button" class="ghost-btn" data-close="studentModal">Hủy</button><button class="primary-btn" type="submit">Lưu học sinh</button></div>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="settingsModal" hidden>
+    <div class="modal settings-modal" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+      <div class="modal-head"><div><span class="eyebrow green">KẾT NỐI DỮ LIỆU</span><h2 id="settingsTitle">Cài đặt lớp học</h2></div><button class="close-btn" data-close="settingsModal">×</button></div>
+      <form id="settingsForm">
+        <div class="form-grid">
+          <label>Tên giáo viên<input id="settingTeacher" placeholder="Hoàng Nam" /></label>
+          <label>Tên lớp mặc định<input id="settingClass" placeholder="10A4" /></label>
+          <label class="full">URL Web App Google Apps Script<input id="apiUrl" type="url" placeholder="https://script.google.com/macros/s/.../exec" /><small>Dán URL sau khi Deploy Apps Script. Để trống nếu muốn dùng dữ liệu mẫu trên thiết bị này.</small></label>
+          <label class="full">Mã chỉnh sửa<input id="writeKey" type="password" autocomplete="off" placeholder="Nhập mã riêng để thêm, sửa hoặc xóa" /><small>Mã chỉ lưu trên thiết bị này và không xuất hiện trong mã nguồn GitHub.</small></label>
+        </div>
+        <div class="connection-test" id="connectionTest">🔒 URL chỉ được lưu trong trình duyệt của bạn.</div>
+        <div class="modal-actions"><button type="button" class="outline-btn" id="testConnectionBtn">Thử kết nối</button><button class="primary-btn" type="submit">Lưu cài đặt</button></div>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="classModal" hidden>
+    <div class="modal class-modal" role="dialog" aria-modal="true" aria-labelledby="classModalTitle">
+      <div class="modal-head"><div><span class="eyebrow green">CHỌN LỚP</span><h2 id="classModalTitle">Chỉnh lớp đang xem</h2></div><button class="close-btn" data-close="classModal">×</button></div>
+      <div class="class-options" id="classOptions"></div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="detailModal" hidden>
+    <div class="modal detail-modal" role="dialog" aria-modal="true" aria-labelledby="detailName">
+      <div class="modal-head"><div><span class="eyebrow purple">HỒ SƠ HỌC SINH</span><h2 id="detailName">Chi tiết học sinh</h2></div><button class="close-btn" data-close="detailModal">×</button></div>
+      <div id="detailContent"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js?v=5"></script>
+</body>
+</html>
